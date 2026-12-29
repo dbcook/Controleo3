@@ -1,5 +1,17 @@
-Controleo3 Oven Controller
-==========================
+Controleo3 Oven Controller - dbcook Fork
+========================================
+
+This fork by Dave Cook is WIP for improvements to the Controleo3 firmware.  It is not ready for public consumption.
+DO NOT FLASH your Controleo3 with this code yet.
+
+Intended improvements
+* Build, upload code, and debug on PlatformIO
+* Stop the SD card reader from reading the Trashes folder on MacOS cards
+* Improve the PID performance on high thermal inertia small toaster ovens
+* UI features for showing timing of important process parameters
+
+========================================
+
 
 Controleo3 is a closed-loop oven controller, reading the oven temperature using a thermocouple and modulating power to relays to achieve the desired temperature curve or profile.  The operation is guided by "profiles" (see https://whizoo.com/profiles) which are easy to write, flexible and powerful.  While Controleo3 is primarily a reflow oven controller, it can be used for any oven like kilns or curing ovens.
 
