@@ -1,5 +1,4 @@
-#ifndef ReflowWizard_Bitmaps_H
-#define ReflowWizard_Bitmaps_H
+#pragma once
 
 // Written by Peter Easton
 // Released under the MIT license
@@ -5785,5 +5784,3 @@ const uint16_t *flashBitmaps[258] PROGMEM =
     0,bmp226,bmp227,bmp228,bmp229,bmp230,bmp231,bmp232,bmp233,bmp234,bmp235,bmp236,bmp237,bmp238,bmp239,
     bmp240,bmp241,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 };
-
-#endif

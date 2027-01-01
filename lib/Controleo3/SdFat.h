@@ -17,8 +17,7 @@
  * along with the Arduino SdFat Library.  If not, see
  * <http://www.gnu.org/licenses/>.
  */
-#ifndef SdFat_h
-#define SdFat_h
+#pragma once
 /**
  * \file
  * SdFile and SdVolume classes
@@ -548,4 +547,3 @@ class SdVolume {
     return sdCard_->writeBlock(block, dst);
   }
 };
-#endif  // SdFat_h

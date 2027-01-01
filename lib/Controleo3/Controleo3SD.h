@@ -12,8 +12,7 @@
 
  */
 
-#ifndef __SD_H__
-#define __SD_H__
+#pragma once
 
 #include <Arduino.h>
 
@@ -122,5 +121,3 @@ using namespace SDLib;
 typedef SDLib::File    SDFile;
 typedef SDLib::SDClass SDFileSystemClass;
 #define SDFileSystem   SDLib::SD
-
-#endif

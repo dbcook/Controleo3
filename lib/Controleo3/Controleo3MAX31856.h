@@ -5,9 +5,7 @@
 // This is a library for the Maxim MAX31856 thermocouple IC
 // http://datasheets.maximintegrated.com/en/ds/MAX31856.pdf
 
-
-#ifndef CONTROLEO3MAX31856_H
-#define CONTROLEO3MAX31856_H
+#pragma once
 
 #include "Arduino.h"
 
@@ -94,5 +92,3 @@ private:
     double verifyMAX31856();
     byte _registers[NUM_REGISTERS];      // Shadow registers.  Registers can be restored if power to MAX31855 is lost
 };
-
-#endif  // CONTROLEO3MAX31856_H

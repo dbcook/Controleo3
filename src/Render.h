@@ -1,5 +1,4 @@
-#ifndef ReflowWizard_Render_H
-#define ReflowWizard_Render_H
+#pragma once
 
 #include <Arduino.h>
 
@@ -15,6 +14,3 @@ uint16_t postCharacterSpace(uint8_t font, char c);
 void displayFixedWidthString(uint16_t x, uint16_t y, char *str, uint8_t maxChars, uint8_t font);
 void drawButton(uint16_t x, uint16_t y, uint16_t width, uint16_t textWidth, boolean useLargeFont, char *text);
 void drawButtonOutline(uint16_t x, uint16_t y, uint16_t width);
-
-
-#endif

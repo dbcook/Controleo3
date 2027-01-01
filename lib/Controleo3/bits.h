@@ -4,8 +4,7 @@
 //
 // Allow the setting and clearing of any bit in a 32-bit value
 
-#ifndef BITS_H_
-#define BITS_H_
+#pragma once
 
 #define SETBIT00        0x00000001
 #define SETBIT01        0x00000002
@@ -72,5 +71,3 @@
 #define CLEARBIT29      0xDFFFFFFF
 #define CLEARBIT30      0xBFFFFFFF
 #define CLEARBIT31      0x7FFFFFFF
-
-#endif // BITS_H_

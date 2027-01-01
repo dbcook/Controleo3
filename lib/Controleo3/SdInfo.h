@@ -5,8 +5,7 @@
 // SD card controller
 // Based on Arduino's SD library
 
-#ifndef SDINFO_H_
-#define SDINFO_H_
+#pragma once
 #include <stdint.h>
 // Based on the document:
 //
@@ -200,4 +199,3 @@ union csd_t {
   csd1_t v1;
   csd2_t v2;
 };
-#endif  // SDINFO_H_

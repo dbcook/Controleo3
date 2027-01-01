@@ -1,5 +1,4 @@
-#ifndef ReflowWizard_Outputs_H
-#define  ReflowWizard_Outputs_H
+#pragma once
 
 #include <Arduino.h>
 
@@ -13,5 +12,3 @@ void turnConvectionFanOn(boolean on);
 void turnCoolingFanOn(boolean on);
 boolean areOutputsConfigured();
 uint8_t numOutputsConfigured();
-
-#endif

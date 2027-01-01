@@ -17,8 +17,7 @@
  * along with the Arduino SdFat Library.  If not, see
  * <http://www.gnu.org/licenses/>.
  */
-#ifndef SdFatUtil_h
-#define SdFatUtil_h
+#pragma once
 /**
  * \file
  * Useful utility functions.
@@ -72,4 +71,3 @@ static NOINLINE void SerialPrintln_P(PGM_P str) {
   Serial.println();
 }
 #endif  // __AVR__
-#endif  // #define SdFatUtil_h

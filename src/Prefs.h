@@ -1,5 +1,4 @@
-#ifndef ReflowWizard_Prefs_H
-#define ReflowWizard_Prefs_H
+#pragma once
 
 #include <Arduino.h>
 
@@ -8,5 +7,3 @@ void savePrefs();
 void checkIfPrefsShouldBeWrittenToFlash();
 void writePrefsToFlash();
 void factoryReset(boolean saveTouchCalibrationData);
-
-#endif

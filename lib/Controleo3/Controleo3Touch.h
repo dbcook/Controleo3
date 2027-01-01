@@ -4,9 +4,7 @@
 //
 // Touch controller for XPT2046
 
-
-#ifndef CONTROLEO3TOUCH_H_
-#define CONTROLEO3TOUCH_H_
+#pragma once
 
 #include "Arduino.h"
 #include "bits.h"
@@ -57,5 +55,3 @@ class Controleo3Touch
 		word read12();
         uint16_t calcDeviation(uint16_t *array, uint8_t num, int16_t *average);
 };
-
-#endif // CONTROLEO3TOUCH_H_

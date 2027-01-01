@@ -4,8 +4,7 @@
 //
 // LCD controller for ILI9488 controller
 
-#ifndef CONTROLEO3LCD_H_
-#define CONTROLEO3LCD_H_
+#pragma once
 
 #include "Arduino.h"
 #include "bits.h"
@@ -116,6 +115,3 @@ class Controleo3LCD
     uint16_t bitmapRegValue;
 		void checkRange(int val, int low, int high, char *msg);
 };
-
-
-#endif // CONTROLEO3LCD_H_

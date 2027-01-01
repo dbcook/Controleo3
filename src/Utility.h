@@ -1,5 +1,4 @@
-#ifndef ReflowWizard_Utility_H
-#define ReflowWizard_Utility_H
+#pragma once
 
 #include <Arduino.h>
 
@@ -20,5 +19,3 @@ const char bmpHeader[54] PROGMEM = {
 void takeScreenshot();
 uint32_t getFreeRAM();
 void checkFreeMemory();
-
-#endif

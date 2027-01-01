@@ -5,9 +5,8 @@
 // SD card controller
 // Based on Arduino's SD library
 
+#pragma once
 
-#ifndef SD2CARD_H_
-#define SD2CARD_H_
 #include <Arduino.h>
 #include "SdInfo.h"
 #include "bits.h"
@@ -76,4 +75,3 @@ private:
     uint8_t spiRec(void);
     void    spiSend(uint8_t data);
 };
-#endif  // SD2CARD_H_

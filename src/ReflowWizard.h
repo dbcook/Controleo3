@@ -2,8 +2,7 @@
 // Released under the MIT license
 // Build a reflow oven: https://whizoo.com
 
-#ifndef ReflowWizard_H
-#define ReflowWizard_H
+#pragma once
 
 #include <Arduino.h>
 #include <Controleo3.h> // Hardware-specific library
@@ -299,5 +298,3 @@ struct Controleo3Prefs {
 };
 
 extern Controleo3Prefs prefs;
-
-#endif

@@ -4,6 +4,7 @@
 //
 // Registers for the ILI9488 controller
 
+#pragma once
 
 // Registers
 #define ILI9488_SOFTRESET           0x01

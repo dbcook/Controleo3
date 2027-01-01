@@ -1,5 +1,4 @@
-#ifndef ReflowWizard_ReadProfiles_H
-#define ReflowWizard_ReadProfiles_H
+#pragma once
 
 #include "ReflowWizard.h"
 
@@ -23,5 +22,3 @@ uint16_t getFreeProfileBlock();
 void sortProfiles(void);
 void deleteProfile(uint8_t num);
 uint8_t getNumberOfProfiles();
-
-#endif

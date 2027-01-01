@@ -1,5 +1,4 @@
-#ifndef ReflowWizard_Reflow_H
-#define ReflowWizard_Reflow_H
+#pragma once
 
 #include <Arduino.h>
 
@@ -11,6 +10,3 @@ void showReflowError(uint16_t iconsX, char *line1, char *line2);
 void displayReflowDuration(uint32_t seconds, boolean isGraphDisplayed);
 uint16_t getBasePIDPower(double temperature, double increment, uint16_t *bias, uint16_t maxBias);
 void drawGraphOutline(uint16_t graphMaxTemp, uint16_t graphMaxSeconds);
-
-
-#endif

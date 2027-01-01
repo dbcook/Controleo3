@@ -8,8 +8,7 @@
 //  - Buzzer
 //  - Thermocouple
 
-#ifndef CONTROLEO3_H_
-#define CONTROLEO3_H_
+#pragma once
 
 #include "Arduino.h"
 
@@ -28,5 +27,3 @@
 
 #define BUZZER_PIN              MISO
 #define SD_DETECT_PIN           A0
-
-#endif // CONTROLEO3_H_

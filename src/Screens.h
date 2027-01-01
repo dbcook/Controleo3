@@ -1,5 +1,4 @@
-#ifndef ReflowWizard_Screens_H
-#define ReflowWizard_Screens_H
+#pragma once
 
 #include <Arduino.h>
 
@@ -14,5 +13,3 @@ void drawIncreaseDecreaseTapTargets(uint8_t targetType);
 void drawTestOutputIcon(uint8_t type, boolean outputIsOn);
 void testOutputIconAnimator();
 uint8_t mapValue(uint16_t value, uint16_t map[]);
-
-#endif

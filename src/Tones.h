@@ -1,8 +1,5 @@
-#ifndef ReflowWizard_Tones_H
-#define ReflowWizard_Tones_H
+#pragma once
 
 #include <Arduino.h>
 
 void playTones(int tune);
-
-#endif

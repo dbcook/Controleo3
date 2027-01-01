@@ -4,8 +4,7 @@
 //
 // Flash controller for W25Q80BV
 
-#ifndef CONTROLEO3FLASH_H_
-#define CONTROLEO3FLASH_H_
+#pragma once
 
 #include "Arduino.h"
 #include "bits.h"
@@ -68,5 +67,3 @@ private:
       void write8(uint8_t data);
       uint8_t read8();
 };
-
-#endif // CONTROLEO3FLASH_H_

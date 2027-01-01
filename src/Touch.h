@@ -1,5 +1,4 @@
-#ifndef ReflowWizard_Touch_H
-#define ReflowWizard_Touch_H
+#pragma once
 
 #include <Arduino.h>
 
@@ -16,6 +15,3 @@ void defineTouchArea(uint16_t x, uint16_t y, uint16_t w, uint16_t h);
 int8_t getTap(uint8_t mode);
 void touchCallback();
 void displayTemperatureInHeader();
-
-
-#endif

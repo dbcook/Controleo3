@@ -1,5 +1,4 @@
-#ifndef ReflowWizard_Bake_H
-#define ReflowWizard_Bake_H
+#pragma once
 
 #include <Arduino.h>
 
@@ -10,5 +9,3 @@ void drawBakingAbortDialog();
 void displayBakeTemperatureAndDuration(boolean displayCelsius);
 void displayBakeSecondsLeft(uint32_t seconds);
 uint32_t getBakeSeconds(uint16_t duration);
-
-#endif
