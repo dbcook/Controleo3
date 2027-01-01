@@ -5,15 +5,25 @@ This fork by Dave Cook is WIP for improvements to the Controleo3 firmware.  It i
 DO NOT FLASH your Controleo3 with this code yet.
 
 Intended improvements
-* Build, upload code, and debug on PlatformIO
+* Build, upload code, and debug on PlatformIO.  Build is working now.
 * Stop the SD card reader from reading the Trashes folder on MacOS cards
 * Improve the PID performance on high thermal inertia small toaster ovens
 * UI features for showing timing of important process parameters
 
+### Flashing with PlatformIO on vscode:
+
+1. Unplug AC.
+1. Plug in USB cable from the computer to the Controleo3's USB port
+1. Flash the firmware using the usual PlatformIO upload button (right arrow in the status bar ribbon).
+   It will do the 1200 baud bootloader trigger and then upload to flash.
+
 ========================================
 
 
-Controleo3 is a closed-loop oven controller, reading the oven temperature using a thermocouple and modulating power to relays to achieve the desired temperature curve or profile.  The operation is guided by "profiles" (see https://whizoo.com/profiles) which are easy to write, flexible and powerful.  While Controleo3 is primarily a reflow oven controller, it can be used for any oven like kilns or curing ovens.
+Controleo3 is a closed-loop oven controller, reading the oven temperature using a thermocouple and modulating power to
+relays to achieve the desired temperature curve or profile.  The operation is guided by "profiles"
+(see https://whizoo.com/profiles) which are easy to write, flexible and powerful.  While Controleo3 is primarily a
+reflow oven controller, it can be used for any oven like kilns or curing ovens.
 
 Reflow oven build guide:  
 https://www.whizoo.com/reflowoven
