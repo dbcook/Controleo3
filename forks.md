@@ -36,11 +36,17 @@ PlatformIO support - this is #1 for takeoff.
   * framework arduino
   * platform atmelsam
   * board zeroUSB
-* The branch with the platformio structure was never merged to main and is MISSING
+* The branch with the platformio structure was never merged to main.  It incorrectly moved some files
+   to lib/Controleo3/
   * LICENSE
-  * README
+  * README.md
   * library.properties for the Arduino IDE build
   * syntax coloring keywords.txt
+* The branch also inserts a default platformIO README at root level.
+* There is one compile warning showing a minor bug in Learn.cpp with an improperly guarded debug print stmt
+* Memory stats:
+  * RAM 23.1% out of 32K
+  * Flash 90.8% out of 256K
 * Adds a travis CI .yml but it's all commented out
 * Refactors ReflowWizard/*.h files with multi-include guards (but should be #pragma once)
 
