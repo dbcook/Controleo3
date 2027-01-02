@@ -7,7 +7,7 @@
 #include <Arduino.h>
 #include <Controleo3.h> // Hardware-specific library
 
-#define CONTROLEO3_VERSION             "1.5"
+#define CONTROLEO3_VERSION             "1.6.1"
 
 // Global temporary buffers (used everywhere)
 extern char buffer100Bytes[100];
