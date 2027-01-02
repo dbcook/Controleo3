@@ -7,7 +7,12 @@
 #include <Arduino.h>
 #include <Controleo3.h> // Hardware-specific library
 
-#define CONTROLEO3_VERSION             "1.6.1"
+// Firmware version now injected from platformio.ini or other build control system
+#ifndef FW_VERSION
+    #error FW_VERSION not defined!
+    #define FW_VERSION "0.0.0"
+#endif
+#define CONTROLEO3_VERSION             FW_VERSION
 
 // Global temporary buffers (used everywhere)
 extern char buffer100Bytes[100];
