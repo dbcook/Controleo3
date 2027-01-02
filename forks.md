@@ -71,12 +71,12 @@ Objectives
     * Mem usage: RAM 23.1%, FLASH 90.8%
     * Clean compile achieved (fixed 1 minor bug revealed by warnings)
 1. [DONE] Test ability to flash the code
+1. [DONE] Inject firmware version string from platformio.ini
 1. Move header files to the include/ directory
 1. General re-format to consistent style
 1. Code quality pass
     * Eliminate gotos (agrier)
     * sprintf -> snprintf everywhere (no forks examined yet have this)
-    * Code versioning
 
 --------------------------------
 
