@@ -5,7 +5,7 @@ This fork by Dave Cook is WIP for improvements to the Controleo3 firmware.  It i
 DO NOT FLASH your Controleo3 with this code yet.
 
 Intended improvements
-* Build, upload code, and debug on PlatformIO.  Build is working now.
+* Build, upload code, and debug on PlatformIO.  Build, upload and reflash are working now.
 * Stop the SD card reader from reading the Trashes folder on MacOS cards
 * Improve the PID performance on high thermal inertia small toaster ovens
 * UI features for showing timing of important process parameters
