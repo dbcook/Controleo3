@@ -4,24 +4,81 @@
 
 The MCU is an Atmel ATSAMD21J18A-AU, and the board runs Arduino Zero code.
 
-It has 256K flash and 32K RAM.
+It has 256K flash (91% full) and 32K RAM (23% full).
 
 The servo driver in the base Controleo3 code is software+interrupts.  On the teensy
 you can use the TC3 timer to do this in hardware.  IMO it doesn't really matter
 because the servo isn't active when we are doing anything important to the process
-that is CPU intensive.
+that is CPU intensive, unless you are logging to the SD card.
 
-### Order of Battle
+### Hardware Issues
 
-1. Get code to build and run under platformIO (Dexus-forks + own work)
-    * Do we stay with C++ 11 ?
-    * What is current memory usage?
-    * Add in Teensy support (coldridj)
+The README for the `stevenj` fork points out that the Controleo3 board has some things miswired
+in a way that prevents use of a hardware SERCOM for the SD card interface.  The result is a bunch
+of manual bit-banging code with attendant timing and throughput issues.  However his solution
+was to write assembler code for the bit-banging...IMO not a great answer vs fixing the hardware.
+
+Another issue is that the Controleo3 board firmware is built with the zeroUSB board type but actually
+uses a different microcontroller, thus requiring custom versions of some standard Arduino libraries.
+
+The base Controleo3 firmware uses _no_ external libraries, but has modified and frozen versions of
+* ArduinoSdFat
+* Sparkfun wrapper for SdFat
+* ILI9488 LCD controller (not clear what this may have been derived from)
+* MAX31856 thermocouple amplifier interface (makes timing assumptions based on cpu speed, NOT processor independent)
+   * Adafruit has an [official MAX31856 library](https://learn.adafruit.com/adafruit-max31856-thermocouple-amplifier/wiring-and-test)
+
+At present, as in the coldridj fork, all of those modified libs are crammed into one library subfolder, lib/Controleo3/.
+That works but it masks the fact that there should be at least 3 or 4 different libraries for the SdFat, SdCard, MAX31856,
+and the ILI9488 display.
+
+The LCD library code contains atrocities like using hardcoded pin numbers for the IO port in the constructor.
+It really should just use the standard and maintained Arduino_GFX library but at present the code size is too
+big (added about 33KB).
+
+All of this nonsense makes me look more favorably on the idea of making a replacement Teensy 4.1 based board
+with much higher resources instead of trying to make major improvements in the existing software.
+
+The Teensy 4.1 offers vastly improved capability out of the box
+* Dedicated hardware SD card interface
+* Onboard USB connector
+* Dedicated Ethernet interface
+* PWM support (servos)
+* 8MB flash, 512K RAM, 600 MHz
+* Only costs $40 including Ethernet
+
+This board needs nothing more than the Teensy, 5V power, MAX31856 thermocouple amplifier, LCD, case, and maybe 
+some output drivers for the SSRs and fan relays.  Not a complicated board by any means, and it would enable us
+to trivially add Ethernet, and (with a little more work) WiFi support.  We ought to be able to breadboard this
+quickly on a Protoboard.
+
+--------------------------------
+
+## Order of Battle - Firmware Sanity
+
+Objectives
+* Switch build to PlatformIO in vscode.  I am quite opinionated about this - the Arduino IDE is awful and it
+  is far better to work in the most prevalent IDE with code assistant support and general robustness.
+  Arduino IDE support will be dropped once the PlatformIO build has a little mileage on it.
+  No functional changes in this phase except as needed to get a clean compile.
+  It's already working.
+* Do a code style/format cleanup pass, without making any functional changes.
+* Clean up objectively bad coding (uncomplicated issues).
+   
+1. [DONE] Get code to build under platformIO
+    * Started with the coldridj commit for this
+    * Migrated from C++11 to C++17
+    * Mem usage: RAM 23.1%, FLASH 90.8%
+    * Clean compile achieved (fixed 1 minor bug revealed by warnings)
+1. [DONE] Test ability to flash the code
+1. Move header files to the include/ directory
 1. General re-format to consistent style
 1. Code quality pass
     * Eliminate gotos (agrier)
     * sprintf -> snprintf everywhere (no forks examined yet have this)
     * Code versioning
+
+--------------------------------
 
 ## The Forks
 
@@ -121,10 +178,10 @@ lib_deps =
 A very interesting fork with a lot of info about the hardware implementation and problems in
 the original software.  It is quite old however.  The README is required reading!
 
+* Notes HW design errors preventing the SD card from being read/written via hardware SERCOM0
 * Massive number of changes
 * Uses FreeRTOS instead of Arduino runtime
 * Notes that temp measurements are averaged over 3 sec which greatly inhibits PID response (doh!)
-* Notes HW design errors preventing the SD card from being read via hardware SERCOM0
 * Uses assembler code to help with the bit-banging (yikes, I wouldn't have made that choice probably)
 * Notes weirdness of the timer code being run in the servo module (ugh!)
 
