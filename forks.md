@@ -2,7 +2,7 @@
 
 ## General Notes
 
-The MCU is an Atmel ATSAMD21J18A-AU, and the board runs Arduino Zero code.
+The MCU is an Atmel ATSAMD21J18A-AU, and the board runs Arduino zeroUSB code.
 
 It has 256K flash (91% full) and 32K RAM (23% full).
 
